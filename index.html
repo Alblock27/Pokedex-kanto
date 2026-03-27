@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<link rel="shortcut icon" href="img/icons/favicon.ico" />
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Pokédex Regional de Kanto (1-151)</title>
+
+    <meta name="description" content="Pokédex interactiva con todos los Pokémon de la región de Kanto, incluyendo sus pre/post evoluciones de 2da gen con filtros por nombre, número y tipo.">
+    <meta property="og:title" content="Pokédex Regional de Kanto">
+    <meta property="og:description" content="Consulta las evoluciones, stats y afinidades de tipo de todos los Pokémon de Kanto.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pokedexregkanto.web.app">
+    
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="body-container"> 
+    <div id="pokebolas-decoracion-container"></div>
+    
+    <div class="main-content-wrapper"> 
+        <div class="pokedex-container">
+            <header class="pokedex-header">
+                <div class="stage" style="border: none;">
+                    <img src="img/main-logo-black.png" alt="Logo" style="width: 150px; border: none;">
+                </div>
+
+                <div class="stage" style="border: none;">
+                    <img src="img/poke.gif" alt="Pokebola" style="width: 150px; border: none;">
+                </div>
+            </header>
+
+            <section class="pokedex-filters">
+                <div class="filter-group">
+                    <label for="nameFilter">Buscar por nombre:</label>
+                    <input type="text" id="nameFilter" placeholder="Nombre del Pokémon">
+                </div>
+                <div class="filter-group">
+                    <label for="pokedexFilter">Buscar por número:</label>
+                    <input 
+                        type="number" 
+                        id="pokedexFilter" 
+                        placeholder="Número en la Pokédex"
+                        min="0"
+                        onkeydown="return event.key != '-' && event.key != 'e' && event.key != '+'" 
+                    >
+                </div>
+                <div class="filter-group">
+                    <label for="typeFilter">Filtrar por tipo:</label>
+                    <select id="typeFilter">
+                        <option value="">Todos los tipos</option>
+                        <option value="agua">Agua</option>
+                        <option value="bicho">Bicho</option>
+                        <option value="dragón">Dragón</option>
+                        <option value="eléctrico">Eléctrico</option>
+                        <option value="fantasma">Fantasma</option>
+                        <option value="fuego">Fuego</option>
+                        <option value="hada">Hada</option>
+                        <option value="hielo">Hielo</option>
+                        <option value="lucha">Lucha</option>
+                        <option value="normal">Normal</option>
+                        <option value="planta">Planta</option>
+                        <option value="psíquico">Psíquico</option>
+                        <option value="roca">Roca</option>
+                        <option value="siniestro">Siniestro</option>
+                        <option value="tierra">Tierra</option>
+                        <option value="veneno">Veneno</option>
+                        <option value="volador">Volador</option>
+                        <option value="acero">Acero</option>
+                    </select>
+                </div>
+            </section>
+            
+            <section id="pokemonDetail" class="pokemon-detail-section" style="display: none;">
+            </section>
+
+            <section class="pokedex-list">
+                <div id="pokemonList" class="pokemon-grid">
+                </div>
+            </section>
+        </div> 
+    </div> <footer class="main-footer">
+        <p>&copy; 2025 Derechos reservados para GameFreak and Asura Studios.</p>
+    </footer>
+    
+    <script src="js/pokemon-data.js"></script> 
+    <script src="js/script.js"></script>
+</body>
+</html>
